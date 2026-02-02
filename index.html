@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dla mojej Walentynki ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce7f3; /* Bardzo jasny róż */
+            margin: 0;
+            overflow: hidden; /* Blokuje przewijanie */
+        }
+
+        #container {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #db2777; /* Różowy tekst */
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        img {
+            width: 250px; /* Rozmiar misia */
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap; /* Pozwala przyciskom się przesuwać */
+        }
+
+        button {
+            font-size: 1.2rem;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #10b981; /* Zielony */
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        #yesBtn:hover {
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background-color: #ef4444; /* Czerwony */
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Animacja konfetti (prosta wersja w tle) */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <img id="gif" src="https://media.tenor.com/I7kd1Xy-p4kAAAAi/bubu-dudu-flowers.gif" alt="Miś">
+        
+        <h1 id="question">Zostaniesz moją Walentynką?</h1>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="success()">Tak</button>
+            <button id="noBtn" onclick="moveButton()">Nie</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+        const gif = document.getElementById('gif');
+        
+        let noClickCount = 0;
+        const phrases = [
+            "Nie",
+            "Jesteś pewna?",
+            "Ale na pewno?",
+            "Proszę pomyśl...",
+            "Zrób to dla mnie!",
+            "Będę płakać...",
+            "Złamię sobie serce 💔",
+            "Bubu będzie smutny...",
+            "Nie rób mi tego!",
+            "Ostatnia szansa!"
+        ];
+
+        function moveButton() {
+            // Zmiana tekstu na przycisku NIE
+            noBtn.innerText = phrases[Math.min(noClickCount, phrases.length - 1)];
+            noClickCount++;
+
+            // Powiększanie przycisku TAK
+            const currentFontSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentFontSize * 1.4) + "px";
+            
+            // Opcjonalnie: Przycisk NIE ucieka w losowe miejsce (odkomentuj jeśli chcesz)
+            // const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            // const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            // noBtn.style.position = 'absolute';
+            // noBtn.style.left = `${x}px`;
+            // noBtn.style.top = `${y}px`;
+        }
+
+        function success() {
+            // Zmiana na gifa z całusami
+            gif.src = "https://media.tenor.com/l5_u4JytRRoAAAAi/cute-kisses.gif";
+            
+            question.innerText = "Jeeej! Kocham Cię! ❤️";
+            question.style.fontSize = "3rem";
+            
+            // Ukrycie przycisków
+            document.querySelector('.btn-container').style.display = 'none';
+            
+            // Kolor tła na bardziej radosny
+            document.body.style.backgroundColor = "#ffcce0";
+        }
+    </script>
+
+</body>
+</html>
